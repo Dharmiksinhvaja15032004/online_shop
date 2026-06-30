@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:elevation="25dp"
+        app:cardBackgroundColor="@color/neww"
+        app:cardElevation="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="150dp"
+                android:layout_height="100dp"
+                android:layout_margin="15dp"
+                android:background="@drawable/card_imagebackground"
+                android:src="@drawable/cloth" />
+            <TextView
+                android:id="@+id/name"
+                android:layout_width="150dp"
+                android:layout_below="@+id/imageView"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:textSize="15dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="10dp"
+                android:text="Cloth"/>
+            <TextView
+                android:id="@+id/prices"
+                android:layout_width="150dp"
+                android:layout_below="@+id/name"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"
+                android:gravity="center"
+                android:textSize="15dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginBottom="10dp"
+                android:text="$30"/>
+
+        </RelativeLayout>
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/backButtton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="15dp"
+            android:elevation="10dp"
+            android:layout_gravity="bottom|end"
+            android:padding="5dp"
+            android:background="@drawable/whitewithline_bachground"
+            android:src="@drawable/outline_shopping_bag_24_black"/>
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

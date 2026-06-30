@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/home"
+        android:icon="@drawable/baseline_home_24"
+        android:title="Home"/>
+    <item
+        android:id="@+id/add"
+        android:icon="@drawable/outline_add_24"
+        android:title="Add Product"
+        />
+    <item
+        android:id="@+id/order"
+        android:icon="@drawable/outline_package_2_24"
+        android:title="Order"/>
+</menu>

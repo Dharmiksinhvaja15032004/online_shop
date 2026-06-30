@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">OnlineShop</string>
+    <string name="welcome">Welcome To</string>
+    <string name="online_shop">Online Shop</string>
+    <string name="login">Login</string>
+    <string name="create_an_account">Create An Account</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="enter_your_email_and_password_to_login">Enter your email and password to login</string>
+    <string name="email">Email Id :</string>
+    <string name="password">Password :</string>
+    <string name="continue_with">Continue With </string>
+    <string name="create_account">Create Account</string>
+    <string name="enter_your_information_to_register">Enter your information to register</string>
+    <string name="name">Name :</string>
+    <string name="phone_number">Phone Number :</string>
+    <string name="register">Register</string>
+    <string name="what_are_you_lookin_for_todey">What are you lookin for Todey?</string>
+    <string name="search_anything">Search anything</string>
+    <string name="u_see_all_u"><u>See All</u></string>
+    <string name="address">Address :</string>
+    <string-array name="programming_languages">
+        <item>Home</item>
+        <item>Office</item>
+        <item>Park</item>
+    </string-array>
+    <string-array name="card_method">
+        <item>UPI</item>
+        <item>Card</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
