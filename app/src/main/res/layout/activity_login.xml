@@ -7,6 +7,16 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     tools:context=".activity.auth.login.LoginActivity">
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -85,7 +95,7 @@
                 android:id="@+id/passwordText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textEmailAddress"/>
+                android:inputType="textPassword"/>
         </com.google.android.material.textfield.TextInputLayout>
         <androidx.appcompat.widget.AppCompatButton
             android:layout_width="match_parent"
@@ -96,34 +106,5 @@
             android:text="@string/login"
             android:background="@drawable/main_background"
             android:textColor="@color/white"/>
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/login"
-            android:id="@+id/infoText"
-            android:gravity="center"
-            android:textSize="20sp"
-            android:text="@string/continue_with"
-            android:textColor="@color/black"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/infoText"
-            android:layout_margin="15dp"
-            android:gravity="center"
-            android:orientation="horizontal">
-            <androidx.constraintlayout.utils.widget.ImageFilterView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="10dp"
-                android:src="@drawable/google"/>
-
-            <androidx.constraintlayout.utils.widget.ImageFilterView
-                android:layout_width="40dp"
-                android:layout_marginStart="10dp"
-                android:layout_height="35dp"
-                android:src="@drawable/facebook"/>
-        </LinearLayout>
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

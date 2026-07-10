@@ -1,8 +1,10 @@
 package com.example.onlineshop.activity.auth.login
 
 import android.R.attr.password
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -12,10 +14,12 @@ import androidx.lifecycle.lifecycleScope
 import com.example.onlineshop.R
 import com.example.onlineshop.activity.homepage.HomePageActivity
 import com.example.onlineshop.activity.supabase.SupabaseClient
+import com.example.onlineshop.activity.viewModel.ShardView
 import com.example.onlineshop.databinding.ActivityLoginBinding
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import kotlinx.coroutines.launch
+import kotlin.apply
 
 class LoginActivity : AppCompatActivity() {
     lateinit var binding: ActivityLoginBinding
@@ -28,7 +32,11 @@ class LoginActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        binding.login.setOnClickListener { setLoginOnClick() }
+        binding.login.setOnClickListener {
+            binding.progressBar.visibility = View.VISIBLE
+            setLoginOnClick()
+            binding.progressBar.visibility = View.GONE
+        }
         binding.backButtton.setOnClickListener { backOnClick() }
 
     }
@@ -56,9 +64,17 @@ class LoginActivity : AppCompatActivity() {
                             email = binding.emailText.text.toString()
                             password = binding.passwordText.text.toString()
                         }
+                        ShardView().addEmail(binding.emailText.text.toString())
+                        val sharedPref = getSharedPreferences("MyPrefs", Context.MODE_PRIVATE)
+                        val editor = sharedPref.edit()
+                        editor.putBoolean("isLogin", true)
+                        editor.putString("email", binding.emailText.text.toString())
+                        editor.apply()
+
                         if (response != null){
                             val intent = Intent(this@LoginActivity, HomePageActivity::class.java)
                             startActivity(intent)
+                            finishAffinity()
                         }else{
                             Toast.makeText(this@LoginActivity, "Error", Toast.LENGTH_SHORT).show()
                         }

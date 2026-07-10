@@ -87,11 +87,12 @@
             android:textColor="@color/white"
             android:textSize="20sp" />
 
-        <ImageView
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/delet"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:elevation="10dp"
             android:layout_alignParentEnd="true"
-            android:src="@drawable/baseline_delete_24" />
+            android:background="@drawable/baseline_delete_24" />
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

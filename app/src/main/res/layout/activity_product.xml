@@ -6,7 +6,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activity.product.ProductActivity">
-
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -17,14 +26,41 @@
         <include
             android:id="@+id/include"
             layout="@layout/bac_appbar" />
+        <LinearLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_below="@+id/include"
+            android:orientation="horizontal">
+            <SearchView
+                android:id="@+id/searchView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:queryHint="Search Here..."
+                android:background="@drawable/whitewithline_bachground"
+                android:iconifiedByDefault="false"
+                android:layout_margin="16dp"/>
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/gridView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/include"
+            android:layout_below="@+id/linearLayout"
             android:columnWidth="180dp"
             tools:listitem="@layout/card_view_products" />
-
+        <TextView
+            android:id="@+id/txtNoProduct2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/gridView"
+            android:gravity="center"
+            android:layout_marginTop="25dp"
+            android:text="No products available"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:padding="20dp"
+            android:visibility="gone"/>
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

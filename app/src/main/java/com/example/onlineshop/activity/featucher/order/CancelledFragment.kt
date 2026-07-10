@@ -5,10 +5,14 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.onlineshop.activity.featucher.order.adapter.OrderAdapter
 import com.example.onlineshop.activity.featucher.order.model.OrdersModel
+import com.example.onlineshop.activity.supabase.order.OrderData
+import com.example.onlineshop.activity.supabase.order.OrderDataModel
 import com.example.onlineshop.databinding.FragmentCancelledBinding
+import kotlinx.coroutines.launch
 
 private const val ARG_PARAM1 = "param1"
 private const val ARG_PARAM2 = "param2"
@@ -18,7 +22,7 @@ private val binding get() = _binding!!
 class CancelledFragment : Fragment() {
     private var param1: String? = null
     private var param2: String? = null
-    lateinit var rec1List : List<OrdersModel>
+    lateinit var rec1List : List<OrderDataModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,14 +41,19 @@ class CancelledFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        rec1List = listOf(
-            OrdersModel("Cloth","$30","Cancelled"),
-            OrdersModel("Cloth","$30","Cancelled"),
-            OrdersModel("Cloth","$30","Cancelled"),
-            OrdersModel("Cloth", "$30", "Cancelled"),
-        )
+        viewLifecycleOwner.lifecycleScope.launch {
+            binding.progressBar.visibility = View.VISIBLE
+            rec1List = OrderData().fatchData()
+            binding.progressBar.visibility = View.GONE
+            val cancelledOrders = rec1List.filter { it.status == "Cancelled" }
+            binding.txtNoProduct2.visibility =
+                if (cancelledOrders.isEmpty()) View.VISIBLE else View.GONE
+
+            binding.rec1.visibility =
+                if (cancelledOrders.isEmpty()) View.GONE else View.VISIBLE
+            binding.rec1.adapter = OrderAdapter(cancelledOrders)
+        }
         binding.rec1.layoutManager = LinearLayoutManager(requireActivity())
-        binding.rec1.adapter = OrderAdapter(rec1List)
     }
 
     companion object {

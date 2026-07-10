@@ -6,38 +6,71 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".activity.product.ProductViewActivity">
-
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <RelativeLayout
         android:id="@+id/relativeLayout3"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_height="320dp"
+        android:background="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
+        <ImageSwitcher
             android:id="@+id/imageView"
             android:layout_width="match_parent"
-            android:layout_height="300dp"
+            android:layout_height="match_parent"
             android:background="@drawable/product_image_background"
-            android:padding="10dp"
-            android:src="@drawable/cloth" />
+            android:padding="15dp" />
 
+        <ImageButton
+            android:id="@+id/previousImageButton"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/whitewithline_bachground"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/outline_arrow_back_24" />
+
+        <ImageButton
+            android:id="@+id/nextImageButton"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/whitewithline_bachground"
+            android:elevation="6dp"
+            android:padding="10dp"
+            android:src="@drawable/outline_arrow_right_alt_24" />
 
     </RelativeLayout>
 
-        <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/backButtton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_marginTop="15dp"
-            android:background="@drawable/whitewithline_bachground"
-            android:padding="10dp"
-            android:src="@drawable/outline_arrow_back_24"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/backButtton"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/whitewithline_bachground"
+        android:elevation="8dp"
+        android:padding="10dp"
+        android:src="@drawable/outline_arrow_back_24"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -49,143 +82,177 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp"
+            android:background="@android:color/white">
 
             <TextView
                 android:id="@+id/nameCloth"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="30dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:elevation="10dp"
-                android:padding="10dp"
                 android:text="Cloth"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
+                android:textColor="#111111"
+                android:textSize="28sp"
+                android:textStyle="bold"/>
             <TextView
                 android:id="@+id/pricesCloth"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
-                android:layout_marginTop="30dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:elevation="10dp"
-                android:padding="10dp"
                 android:text="$30"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/description"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/nameCloth"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:elevation="10dp"
-                android:padding="10dp"
-                android:text="Description"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textColor="#0F9D58"
+                android:textSize="26sp"
+                android:textStyle="bold"/>
 
             <TextView
                 android:id="@+id/descriptiontext"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/description"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:elevation="10dp"
-                android:padding="10dp"
-                android:text="Culpa aliquam consequuntur veritatis at consequuntur praesentium beatae temporibus nobis. Velit dolorem facilis neque autem. Itaque voluptatem expedita qui eveniet id veritatis eaque. Blanditiis quia placeat nemo. Nobis laudantium nesciunt perspiciatis sit eligendi."
-                android:textSize="15sp" />
+                android:layout_below="@id/nameCloth"
+                android:layout_marginTop="18dp"
+                android:textColor="#666666"
+                android:textSize="15sp"
+                android:lineSpacingExtra="6dp"/>
 
             <TextView
-                android:id="@+id/rating"
+                android:id="@+id/size"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/descriptiontext"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:elevation="10dp"
-                android:padding="10dp"
-                android:text="Size"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:layout_below="@id/descriptiontext"
+                android:layout_marginTop="28dp"
+                android:text="Select Size"
+                android:textStyle="bold"
+                android:textSize="17sp"
+                android:textColor="#111111"/>
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/appCompatTextView8"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/sizeselect"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/rating"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/whitewithline_bachground"
-                android:padding="15dp"
-                android:text="8"
-                android:visibility="visible" />
+                android:layout_below="@id/size"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/appCompatTextView9"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/rating"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@+id/appCompatTextView8"
-                android:background="@drawable/whitewithline_bachground"
-                android:padding="15dp"
-                android:text="9"
-                android:visibility="visible" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/sizeS"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bottom_background"
+                    android:text="S"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/appCompatTextView10"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/rating"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@+id/appCompatTextView9"
-                android:background="@drawable/whitewithline_bachground"
-                android:padding="15dp"
-                android:text="10"
-                android:visibility="visible" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/sizeM"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bottom_background"
+                    android:text="M"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
 
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/appCompatTextView11"
-                android:layout_width="wrap_content"
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/sizeL"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bottom_background"
+                    android:text="L"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/sizeXL"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bottom_background"
+                    android:text="XL"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/QuantityLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/rating"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@+id/appCompatTextView10"
-                android:background="@drawable/whitewithline_bachground"
-                android:padding="15dp"
-                android:text="11"
-                android:visibility="visible" />
+                android:layout_below="@id/sizeselect"
+                android:layout_marginTop="24dp"
+                android:visibility="gone"
+                app:boxBackgroundMode="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:background="@drawable/whitewithline_bachground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp">
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnMinus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bottom_background"
+                        android:text="-"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/Quantity"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@android:color/black"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnPlus"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bottom_background"
+                        android:text="+"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.textfield.TextInputLayout>
 
             <androidx.appcompat.widget.AppCompatButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/appCompatTextView11"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="25dp"
+                android:id="@+id/addToCard"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="329dp"
                 android:background="@drawable/main_background"
                 android:drawableStart="@drawable/outline_shopping_bag_24"
-                android:elevation="10dp"
-                android:padding="10dp"
-                android:text="     Add To Card     "
-                android:textColor="@color/white"
-                android:textSize="15sp" />
+                android:drawablePadding="10dp"
+                android:elevation="8dp"
+                android:paddingHorizontal="18dp"
+                android:text="Add To Cart"
+                android:textAllCaps="false"
+                android:textColor="@android:color/white"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </RelativeLayout>
+
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

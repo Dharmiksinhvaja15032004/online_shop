@@ -68,21 +68,21 @@ class OrderFragment : Fragment() {
     fun fragmentThree(){
         val fragment = CancelledFragment()
         childFragmentManager.beginTransaction()
-            .add(R.id.framrLayout, fragment, "ChildFragmentA")
+            .replace(R.id.framrLayout, fragment, "ChildFragmentA")
             .commit()
     }
 
     fun fragmentTwo() {
         val fragment = PendingFragment()
         childFragmentManager.beginTransaction()
-            .add(R.id.framrLayout, fragment, "ChildFragmentA")
+            .replace(R.id.framrLayout, fragment, "ChildFragmentA")
             .commit()
     }
 
     fun fragmentOne(){
         val fragment = CompleteFragment()
         childFragmentManager.beginTransaction()
-            .add(R.id.framrLayout, fragment, "ChildFragmentA")
+            .replace(R.id.framrLayout, fragment, "ChildFragmentA")
             .commit()
     }
     companion object {

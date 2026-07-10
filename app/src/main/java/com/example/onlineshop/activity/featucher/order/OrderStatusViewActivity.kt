@@ -1,20 +1,27 @@
 package com.example.onlineshop.activity.featucher.order
 
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.onlineshop.R
+import com.example.onlineshop.activity.featucher.order.adapter.OrderAdapter
+import com.example.onlineshop.activity.featucher.order.adapter.OrderViewAdapter
 import com.example.onlineshop.activity.featucher.order.adapter.PlaceOrderAdapter
 import com.example.onlineshop.activity.featucher.order.model.PlaceOrderModel
+import com.example.onlineshop.activity.supabase.order.OrderData
+import com.example.onlineshop.activity.supabase.order.OrderDataModel
 import com.example.onlineshop.databinding.ActivityOrderStatusViewBinding
+import kotlinx.coroutines.launch
 
 class OrderStatusViewActivity : AppCompatActivity() {
     lateinit var binding : ActivityOrderStatusViewBinding
-
-    lateinit var OrderList : List<PlaceOrderModel>
+    var status = ""
+    lateinit var OrderList : OrderDataModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -26,17 +33,15 @@ class OrderStatusViewActivity : AppCompatActivity() {
             insets
         }
         binding.include.appbarText.setText("Order Status")
-        OrderList = listOf(
-            PlaceOrderModel("Cloth", "$30"),
-            PlaceOrderModel("Cloth", "$30"),
-            PlaceOrderModel("Cloth", "$30"),
-            PlaceOrderModel("Cloth", "$30"),
-        )
-
+        lifecycleScope.launch {
+            binding.progressBar.visibility = View.VISIBLE
+            OrderList = intent.getSerializableExtra("status") as OrderDataModel
+            binding.recPlacesCard.adapter = OrderViewAdapter(OrderList)
+            binding.progressBar.visibility = View.GONE
+        }
         binding.include.backButtton.setOnClickListener { backOnClick() }
         binding.close.setOnClickListener { closeOnClick() }
         binding.recPlacesCard.layoutManager = LinearLayoutManager(this)
-        binding.recPlacesCard.adapter = PlaceOrderAdapter(OrderList)
 
     }
 
